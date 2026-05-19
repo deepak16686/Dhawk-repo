@@ -1,0 +1,132 @@
+flowchart LR
+  %% Local / Docker Desktop Agentic AIOps Architecture
+
+  subgraph EXT["External Inputs / Optional Enterprise Connections"]
+    T["Telemetry / Alerts<br/>Splunk, Dynatrace, synthetic, health checks"]
+    M["Moogsoft Situation Webhook/API<br/>or local dedup emulator"]
+    C["Change / Deployment Feeds<br/>GitHub, GitLab, Azure DevOps, IaC"]
+    K["Knowledge Sources<br/>Runbooks, RCA docs, incidents, logs"]
+    A["Approval Channels<br/>Dashboard, Teams/Slack/Mattermost"]
+  end
+
+  subgraph DOCKER["Docker Desktop Host / aiops-net"]
+    subgraph INGRESS["Ingress & Event Backbone"]
+      API["Alert Webhook API<br/>schema validation + normalization"]
+      BUS["Event Bus<br/>Redpanda/Kafka or RabbitMQ<br/>main topic + DLQ"]
+      DEDUP["Dedup / Situation Service<br/>fingerprint + grouping + 24h lookback"]
+      REDIS["Redis<br/>dedup keys + short-term cache"]
+    end
+
+    subgraph DATA["Context, Memory & Evidence"]
+      MONGO["MongoDB<br/>HawkAI local DB<br/>alerts, situations, agent runs, decisions"]
+      PG["PostgreSQL<br/>workflow checkpoints + approvals"]
+      MINIO["MinIO<br/>evidence packs + log snapshots"]
+      MEMORY["Agent Memory<br/>session IDs, tool calls, validation, feedback"]
+    end
+
+    subgraph RAG["RAG Knowledge Layer"]
+      INGEST["RAG Ingestion Worker<br/>load, chunk, metadata"]
+      EMB["Embedding Service<br/>local embedding model"]
+      QDRANT["Qdrant Vector DB<br/>semantic retrieval"]
+      OPENSEARCH["OpenSearch / Keyword<br/>exact terms + ticket IDs"]
+      RETRIEVER["Retriever / Reranker<br/>top-k evidence + citations"]
+    end
+
+    subgraph MODEL["Model Runtime"]
+      OLLAMA["Ollama Local LLM<br/>CPU/GPU local model API"]
+      GROQ["Optional Groq / OpenAI / Azure<br/>remote provider path"]
+      GATEWAY["LLM Gateway<br/>provider abstraction"]
+      GUARD["Prompt Guard<br/>injection, PII, structured output"]
+    end
+
+    subgraph AGENTS["Agentic Runtime & Workflow"]
+      ORCH["Agent Orchestrator<br/>LangGraph primary / CrewAI optional"]
+      NFA["Noise Filter Agent<br/>zero-score logic"]
+      CORR["Correlation Agent<br/>change + deployment mapping"]
+      DIAG["Diagnostic RAG Agent<br/>RCA hypotheses + evidence pack"]
+      REM["Remediation Planner<br/>action mapping + confidence"]
+      POL["Policy / HITL Agent<br/>RBAC, allowlist, risk gate"]
+      VAL["Validation Agent<br/>health probe + alert cleared check"]
+      FDBK["Feedback Agent<br/>operator outcome + learning loop"]
+    end
+
+    subgraph ACTION["Operator Control & Resolution"]
+      UI["Local Dashboard<br/>Streamlit/React/FastAPI"]
+      APPROVAL["Approval Service<br/>approve/reject + SLA timers"]
+      TOOLS["Tool Registry<br/>pre-approved actions"]
+      EXEC["Runbook Executor<br/>scripts, APIs, idempotency"]
+      TARGETS["Execution Targets<br/>Docker/K8s/SSH/cloud APIs"]
+      GRAZE["Moogsoft Graze Connector<br/>clear/update/add evidence"]
+      ROLLBACK["Rollback Handler<br/>revert/escalate"]
+    end
+
+    subgraph OBS["Observability, Security & Ops"]
+      OTEL["OpenTelemetry Collector"]
+      PROM["Prometheus + Grafana"]
+      LOKI["Loki / Tempo optional"]
+      SEC["Docker secrets, Keycloak/Vault optional"]
+      AUDIT["Audit trail<br/>prompts, tool calls, approvals"]
+      EVAL["Quality evaluation<br/>RAG, tools, decisions"]
+    end
+  end
+
+  T --> API
+  M --> API
+  C --> MONGO
+  K --> INGEST
+  A --> APPROVAL
+
+  API --> MONGO
+  API --> BUS
+  BUS --> DEDUP
+  DEDUP --> REDIS
+  DEDUP --> MONGO
+  DEDUP --> ORCH
+
+  ORCH --> GUARD
+  GUARD --> GATEWAY
+  GATEWAY --> OLLAMA
+  GATEWAY -. optional .-> GROQ
+
+  ORCH --> NFA
+  NFA -->|score = 0| GRAZE
+  NFA -->|score > 0| CORR
+  CORR --> MONGO
+  CORR --> DIAG
+  DIAG --> RETRIEVER
+  RETRIEVER --> QDRANT
+  RETRIEVER --> OPENSEARCH
+  RETRIEVER --> DIAG
+  DIAG --> REM
+  REM --> POL
+  POL -->|advisory| UI
+  POL -->|HITL| APPROVAL
+  POL -->|autonomous| EXEC
+  APPROVAL --> EXEC
+  EXEC --> TOOLS
+  EXEC --> TARGETS
+  EXEC --> GRAZE
+  EXEC --> VAL
+  VAL --> ROLLBACK
+  VAL --> MONGO
+  VAL --> FDBK
+  FDBK --> MEMORY
+  FDBK --> INGEST
+
+  INGEST --> EMB
+  EMB --> QDRANT
+  INGEST --> OPENSEARCH
+  DIAG --> MINIO
+  ORCH --> PG
+  ORCH --> MEMORY
+  ORCH --> AUDIT
+
+  API --> OTEL
+  ORCH --> OTEL
+  EXEC --> OTEL
+  OTEL --> PROM
+  OTEL --> LOKI
+  UI --> PROM
+  SEC --> ORCH
+  AUDIT --> MINIO
+  EVAL --> MONGO

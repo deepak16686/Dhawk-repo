@@ -1,0 +1,293 @@
+# Docker Desktop Agentic AIOps - local lab skeleton
+# Purpose: local POC/SIT for alert triage, RAG, resolution, HITL approval, data saving, and feedback.
+# Note: app services under ./services/* must be implemented by your team.
+
+name: local-agentic-aiops
+
+networks:
+  aiops-net:
+    driver: bridge
+
+volumes:
+  mongo_data:
+  postgres_data:
+  redis_data:
+  qdrant_data:
+  opensearch_data:
+  minio_data:
+  ollama_data:
+  grafana_data:
+  prometheus_data:
+
+services:
+  # -------------------------
+  # Ingress and event backbone
+  # -------------------------
+  alert-api:
+    build: ./services/alert-api
+    container_name: alert-api
+    env_file: .env
+    ports:
+      - "8080:8080"
+    depends_on:
+      - redpanda
+      - mongodb
+      - redis
+    networks: [aiops-net]
+
+  mock-alert-generator:
+    build: ./services/mock-alert-generator
+    container_name: mock-alert-generator
+    env_file: .env
+    depends_on:
+      - alert-api
+    networks: [aiops-net]
+    profiles: ["mock"]
+
+  redpanda:
+    image: redpandadata/redpanda:latest
+    container_name: redpanda
+    command:
+      - redpanda
+      - start
+      - --overprovisioned
+      - --smp=1
+      - --memory=1G
+      - --reserve-memory=0M
+      - --node-id=0
+      - --check=false
+      - --kafka-addr=PLAINTEXT://0.0.0.0:9092
+      - --advertise-kafka-addr=PLAINTEXT://redpanda:9092
+    ports:
+      - "9092:9092"
+      - "9644:9644"
+    networks: [aiops-net]
+
+  dedup-situation-service:
+    build: ./services/dedup-situation-service
+    container_name: dedup-situation-service
+    env_file: .env
+    depends_on:
+      - redpanda
+      - redis
+      - mongodb
+    networks: [aiops-net]
+
+  # -------------------------
+  # Agent runtime
+  # -------------------------
+  agent-orchestrator:
+    build: ./services/agent-orchestrator
+    container_name: agent-orchestrator
+    env_file: .env
+    depends_on:
+      - redpanda
+      - mongodb
+      - postgres
+      - qdrant
+      - redis
+      - minio
+      - ollama
+    ports:
+      - "8090:8090"
+    networks: [aiops-net]
+
+  approval-service:
+    build: ./services/approval-service
+    container_name: approval-service
+    env_file: .env
+    depends_on:
+      - mongodb
+      - agent-orchestrator
+    ports:
+      - "8091:8091"
+    networks: [aiops-net]
+
+  runbook-executor:
+    build: ./services/runbook-executor
+    container_name: runbook-executor
+    env_file: .env
+    depends_on:
+      - mongodb
+      - redis
+    volumes:
+      - ./runbooks:/app/runbooks:ro
+      # For local Docker remediation tests only. Avoid mounting docker.sock in enterprise production.
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks: [aiops-net]
+
+  validation-service:
+    build: ./services/validation-service
+    container_name: validation-service
+    env_file: .env
+    depends_on:
+      - mongodb
+      - runbook-executor
+    networks: [aiops-net]
+
+  # -------------------------
+  # RAG and knowledge layer
+  # -------------------------
+  rag-ingestion-worker:
+    build: ./services/rag-ingestion-worker
+    container_name: rag-ingestion-worker
+    env_file: .env
+    volumes:
+      - ./knowledge:/app/knowledge:ro
+    depends_on:
+      - qdrant
+      - opensearch
+      - minio
+      - ollama
+    networks: [aiops-net]
+
+  rag-query-service:
+    build: ./services/rag-query-service
+    container_name: rag-query-service
+    env_file: .env
+    depends_on:
+      - qdrant
+      - opensearch
+      - ollama
+    ports:
+      - "8092:8092"
+    networks: [aiops-net]
+
+  # -------------------------
+  # Local model runtime
+  # -------------------------
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    networks: [aiops-net]
+    # For Linux/Windows with NVIDIA GPU and NVIDIA Container Toolkit:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+  # -------------------------
+  # Data stores
+  # -------------------------
+  mongodb:
+    image: mongo:7
+    container_name: mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks: [aiops-net]
+
+  postgres:
+    image: postgres:16
+    container_name: postgres
+    environment:
+      POSTGRES_USER: aiops
+      POSTGRES_PASSWORD: aiops_dev_only_change_me
+      POSTGRES_DB: aiops
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks: [aiops-net]
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks: [aiops-net]
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: qdrant
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    networks: [aiops-net]
+
+  opensearch:
+    image: opensearchproject/opensearch:2
+    container_name: opensearch
+    environment:
+      discovery.type: single-node
+      plugins.security.disabled: "true"
+      OPENSEARCH_JAVA_OPTS: "-Xms1g -Xmx1g"
+    ports:
+      - "9200:9200"
+      - "9600:9600"
+    volumes:
+      - opensearch_data:/usr/share/opensearch/data
+    networks: [aiops-net]
+
+  minio:
+    image: minio/minio:latest
+    container_name: minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: aiops
+      MINIO_ROOT_PASSWORD: aiops_dev_only_change_me
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+    networks: [aiops-net]
+
+  # -------------------------
+  # UI and observability
+  # -------------------------
+  aiops-dashboard:
+    build: ./services/aiops-dashboard
+    container_name: aiops-dashboard
+    env_file: .env
+    depends_on:
+      - mongodb
+      - agent-orchestrator
+    ports:
+      - "8501:8501"
+    networks: [aiops-net]
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    networks: [aiops-net]
+    profiles: ["observability"]
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+    networks: [aiops-net]
+    profiles: ["observability"]
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:latest
+    container_name: otel-collector
+    command: ["--config=/etc/otelcol/config.yml"]
+    volumes:
+      - ./observability/otel-collector.yml:/etc/otelcol/config.yml:ro
+    ports:
+      - "4317:4317"
+      - "4318:4318"
+    networks: [aiops-net]
+    profiles: ["observability"]

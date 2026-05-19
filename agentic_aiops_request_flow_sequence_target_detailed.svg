@@ -1,0 +1,674 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="7380" height="10888" viewBox="0 0 7380 10888">
+<defs>
+  <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+    <path d="M2,2 L10,6 L2,10 Z" fill="#243447" />
+  </marker>
+  <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+    <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000000" flood-opacity="0.18"/>
+  </filter>
+  <style>
+    .title { font-family: DejaVu Sans, Arial, sans-serif; font-size: 56px; font-weight: 700; fill: #0F2D55; }
+    .subtitle { font-family: DejaVu Sans, Arial, sans-serif; font-size: 25px; fill: #5C6675; }
+    .part { font-family: DejaVu Sans, Arial, sans-serif; font-size: 22px; font-weight: 700; fill: #0F2D55; }
+    .msg { font-family: DejaVu Sans, Arial, sans-serif; font-size: 20px; fill: #243447; }
+    .step { font-family: DejaVu Sans, Arial, sans-serif; font-size: 18px; font-weight: 700; fill: #FFFFFF; }
+    .section { font-family: DejaVu Sans, Arial, sans-serif; font-size: 28px; font-weight: 700; fill: #0F2D55; }
+    .note { font-family: DejaVu Sans, Arial, sans-serif; font-size: 20px; fill: #374151; }
+    .branch { font-family: DejaVu Sans, Arial, sans-serif; font-size: 21px; font-weight: 700; fill: #B4443D; }
+  </style>
+</defs>
+<rect x="0" y="0" width="7380" height="10888" fill="#F7FAFD"/>
+<text x="90" y="70" class="title">Agentic AIOps — Detailed Request Flow Sequence Diagram</text>
+<text x="90" y="118" class="subtitle">Target flow using Microsoft Agent Framework + Foundry Agent Service, Azure AI Search RAG, HawkEye/HawkAI context, controlled resolution, MFOO execution, validation, and feedback learning.</text>
+<rect x="112" y="245" width="406" height="130" rx="18" fill="#FFFFFF" stroke="#1C5EAB" stroke-width="3" filter="url(#shadow)"/>
+<text x="315.0" y="290" text-anchor="middle" class="part">Telemetry</text>
+<text x="315.0" y="322" text-anchor="middle" class="part">Sources</text>
+<line x1="315.0" y1="375" x2="315.0" y2="10808" stroke="#A8B5C8" stroke-width="3" stroke-dasharray="10 10"/>
+<rect x="562" y="245" width="406" height="130" rx="18" fill="#FFFFFF" stroke="#1C5EAB" stroke-width="3" filter="url(#shadow)"/>
+<text x="765.0" y="290" text-anchor="middle" class="part">Moogsoft</text>
+<text x="765.0" y="322" text-anchor="middle" class="part">Events</text>
+<line x1="765.0" y1="375" x2="765.0" y2="10808" stroke="#A8B5C8" stroke-width="3" stroke-dasharray="10 10"/>
+<rect x="1012" y="245" width="406" height="130" rx="18" fill="#FFFFFF" stroke="#1C5EAB" stroke-width="3" filter="url(#shadow)"/>
+<text x="1215.0" y="290" text-anchor="middle" class="part">Ingress</text>
+<text x="1215.0" y="322" text-anchor="middle" class="part">Event Bus</text>
+<line x1="1215.0" y1="375" x2="1215.0" y2="10808" stroke="#A8B5C8" stroke-width="3" stroke-dasharray="10 10"/>
+<rect x="1462" y="245" width="406" height="130" rx="18" fill="#FFFFFF" stroke="#1C5EAB" stroke-width="3" filter="url(#shadow)"/>
+<text x="1665.0" y="290" text-anchor="middle" class="part">Agent Workflow</text>
+<text x="1665.0" y="322" text-anchor="middle" class="part">MS Agent Framework</text>
+<line x1="1665.0" y1="375" x2="1665.0" y2="10808" stroke="#A8B5C8" stroke-width="3" stroke-dasharray="10 10"/>
+<rect x="1912" y="245" width="406" height="130" rx="18" fill="#FFFFFF" stroke="#1C5EAB" stroke-width="3" filter="url(#shadow)"/>
+<text x="2115.0" y="290" text-anchor="middle" class="part">Guardrails</text>
+<text x="2115.0" y="322" text-anchor="middle" class="part">Policy</text>
+<line x1="2115.0" y1="375" x2="2115.0" y2="10808" stroke="#A8B5C8" stroke-width="3" stroke-dasharray="10 10"/>
+<rect x="2362" y="245" width="406" height="130" rx="18" fill="#FFFFFF" stroke="#1C5EAB" stroke-width="3" filter="url(#shadow)"/>
+<text x="2565.0" y="290" text-anchor="middle" class="part">HawkEye/HawkAI</text>
+<text x="2565.0" y="322" text-anchor="middle" class="part">Context DB</text>
+<line x1="2565.0" y1="375" x2="2565.0" y2="10808" stroke="#A8B5C8" stroke-width="3" stroke-dasharray="10 10"/>
+<rect x="2812" y="245" width="406" height="130" rx="18" fill="#FFFFFF" stroke="#1C5EAB" stroke-width="3" filter="url(#shadow)"/>
+<text x="3015.0" y="290" text-anchor="middle" class="part">Azure AI Search</text>
+<text x="3015.0" y="322" text-anchor="middle" class="part">RAG</text>
+<line x1="3015.0" y1="375" x2="3015.0" y2="10808" stroke="#A8B5C8" stroke-width="3" stroke-dasharray="10 10"/>
+<rect x="3262" y="245" width="406" height="130" rx="18" fill="#FFFFFF" stroke="#1C5EAB" stroke-width="3" filter="url(#shadow)"/>
+<text x="3465.0" y="290" text-anchor="middle" class="part">Agent Memory</text>
+<text x="3465.0" y="322" text-anchor="middle" class="part">Mongo/ADLS</text>
+<line x1="3465.0" y1="375" x2="3465.0" y2="10808" stroke="#A8B5C8" stroke-width="3" stroke-dasharray="10 10"/>
+<rect x="3712" y="245" width="406" height="130" rx="18" fill="#FFFFFF" stroke="#1C5EAB" stroke-width="3" filter="url(#shadow)"/>
+<text x="3915.0" y="290" text-anchor="middle" class="part">Noise Filter</text>
+<text x="3915.0" y="322" text-anchor="middle" class="part">Agent</text>
+<line x1="3915.0" y1="375" x2="3915.0" y2="10808" stroke="#A8B5C8" stroke-width="3" stroke-dasharray="10 10"/>
+<rect x="4162" y="245" width="406" height="130" rx="18" fill="#FFFFFF" stroke="#1C5EAB" stroke-width="3" filter="url(#shadow)"/>
+<text x="4365.0" y="290" text-anchor="middle" class="part">Correlation</text>
+<text x="4365.0" y="322" text-anchor="middle" class="part">Agent</text>
+<line x1="4365.0" y1="375" x2="4365.0" y2="10808" stroke="#A8B5C8" stroke-width="3" stroke-dasharray="10 10"/>
+<rect x="4612" y="245" width="406" height="130" rx="18" fill="#FFFFFF" stroke="#1C5EAB" stroke-width="3" filter="url(#shadow)"/>
+<text x="4815.0" y="290" text-anchor="middle" class="part">Diagnostic/RAG</text>
+<text x="4815.0" y="322" text-anchor="middle" class="part">Agent</text>
+<line x1="4815.0" y1="375" x2="4815.0" y2="10808" stroke="#A8B5C8" stroke-width="3" stroke-dasharray="10 10"/>
+<rect x="5062" y="245" width="406" height="130" rx="18" fill="#FFFFFF" stroke="#1C5EAB" stroke-width="3" filter="url(#shadow)"/>
+<text x="5265.0" y="290" text-anchor="middle" class="part">Remediation</text>
+<text x="5265.0" y="322" text-anchor="middle" class="part">Agent</text>
+<line x1="5265.0" y1="375" x2="5265.0" y2="10808" stroke="#A8B5C8" stroke-width="3" stroke-dasharray="10 10"/>
+<rect x="5512" y="245" width="406" height="130" rx="18" fill="#FFFFFF" stroke="#1C5EAB" stroke-width="3" filter="url(#shadow)"/>
+<text x="5715.0" y="290" text-anchor="middle" class="part">Teams / SignalR</text>
+<text x="5715.0" y="322" text-anchor="middle" class="part">Dashboard</text>
+<line x1="5715.0" y1="375" x2="5715.0" y2="10808" stroke="#A8B5C8" stroke-width="3" stroke-dasharray="10 10"/>
+<rect x="5962" y="245" width="406" height="130" rx="18" fill="#FFFFFF" stroke="#1C5EAB" stroke-width="3" filter="url(#shadow)"/>
+<text x="6165.0" y="290" text-anchor="middle" class="part">Durable/Functions</text>
+<text x="6165.0" y="322" text-anchor="middle" class="part">Logic Apps</text>
+<line x1="6165.0" y1="375" x2="6165.0" y2="10808" stroke="#A8B5C8" stroke-width="3" stroke-dasharray="10 10"/>
+<rect x="6412" y="245" width="406" height="130" rx="18" fill="#FFFFFF" stroke="#1C5EAB" stroke-width="3" filter="url(#shadow)"/>
+<text x="6615.0" y="290" text-anchor="middle" class="part">MFOO</text>
+<text x="6615.0" y="322" text-anchor="middle" class="part">Runbooks</text>
+<line x1="6615.0" y1="375" x2="6615.0" y2="10808" stroke="#A8B5C8" stroke-width="3" stroke-dasharray="10 10"/>
+<rect x="6862" y="245" width="406" height="130" rx="18" fill="#FFFFFF" stroke="#1C5EAB" stroke-width="3" filter="url(#shadow)"/>
+<text x="7065.0" y="290" text-anchor="middle" class="part">Audit / Monitor</text>
+<text x="7065.0" y="322" text-anchor="middle" class="part">KPIs</text>
+<line x1="7065.0" y1="375" x2="7065.0" y2="10808" stroke="#A8B5C8" stroke-width="3" stroke-dasharray="10 10"/>
+<rect x="120" y="438" width="7140" height="56" rx="14" fill="#FFF8E6" stroke="#D89E38" stroke-width="2"/>
+<text x="148" y="464" text-anchor="start" class="note"><tspan x="148" dy="0">Existing observability and alert-generation stack remains unchanged. This target flow modernizes the AI, RAG, resolution, memory, and action-control</tspan><tspan x="148" dy="23">layers.</tspan></text>
+<rect x="70" y="502" width="7240" height="66" rx="16" fill="#EAF2FF" stroke="#B8C4D6" stroke-width="2"/>
+<text x="115" y="544" class="section">A. Situation Intake and Workflow Start</text>
+<line x1="327.0" y1="617.0" x2="753.0" y2="617.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="320.0" y="520.0" width="440" height="89" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="540.0" y="544.0" text-anchor="middle" class="msg"><tspan x="540.0" dy="0">Send logs, metrics, synthetic failures,</tspan><tspan x="540.0" dy="23">health-check alerts, ASM events, Azure</tspan><tspan x="540.0" dy="23">Monitor/App Insights signals</tspan></text>
+<rect x="295.0" y="600.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="324.0" y="623.0" text-anchor="middle" class="step">S01</text>
+<rect x="585.0" y="663.0" width="360" height="72" rx="14" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+<text x="765.0" y="690.0" text-anchor="middle" class="msg"><tspan x="765.0" dy="0">Normalize, enrich, deduplicate, append</tspan><tspan x="765.0" dy="23">related alerts, and create/update</tspan></text>
+<rect x="541.0" y="683.0" width="54" height="34" rx="10" fill="#1C5EAB"/>
+<text x="568.0" y="706.0" text-anchor="middle" class="step">S02</text>
+<line x1="777.0" y1="781.0" x2="2553.0" y2="781.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="1175.0" y="707.0" width="980" height="66" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="1665.0" y="731.0" text-anchor="middle" class="msg"><tspan x="1665.0" dy="0">Persist/sync situation payload: source, service, severity, environment, timestamps, related alerts,</tspan><tspan x="1665.0" dy="23">owner, current status</tspan></text>
+<rect x="745.0" y="764.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="774.0" y="787.0" text-anchor="middle" class="step">S03</text>
+<line x1="777.0" y1="863.0" x2="1203.0" y2="863.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="770.0" y="789.0" width="440" height="66" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="990.0" y="813.0" text-anchor="middle" class="msg"><tspan x="990.0" dy="0">Publish situation event through</tspan><tspan x="990.0" dy="23">Graze/webhook/API integration</tspan></text>
+<rect x="745.0" y="846.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="774.0" y="869.0" text-anchor="middle" class="step">S04</text>
+<rect x="1035.0" y="909.0" width="360" height="72" rx="14" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+<text x="1215.0" y="936.0" text-anchor="middle" class="msg"><tspan x="1215.0" dy="0">Validate event contract, assign</tspan><tspan x="1215.0" dy="23">tenantId, correlationId, traceId,</tspan></text>
+<rect x="991.0" y="929.0" width="54" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1018.0" y="952.0" text-anchor="middle" class="step">S05</text>
+<line x1="1227.0" y1="1027.0" x2="1653.0" y2="1027.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="1220.0" y="953.0" width="440" height="66" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="1440.0" y="977.0" text-anchor="middle" class="msg"><tspan x="1440.0" dy="0">Trigger agent workflow instance with enriched</tspan><tspan x="1440.0" dy="23">situation payload</tspan></text>
+<rect x="1195.0" y="1010.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1224.0" y="1033.0" text-anchor="middle" class="step">S06</text>
+<line x1="1677.0" y1="1109.0" x2="3453.0" y2="1109.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="2075.0" y="1058.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="2565.0" y="1082.0" text-anchor="middle" class="msg"><tspan x="2565.0" dy="0">Create workflow record: requestId, situationId, mode, state=NEW, correlationId, traceId</tspan></text>
+<rect x="1645.0" y="1092.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="1115.0" text-anchor="middle" class="step">S07</text>
+<line x1="1677.0" y1="1191.0" x2="7053.0" y2="1191.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="3875.0" y="1140.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="4365.0" y="1164.0" text-anchor="middle" class="msg"><tspan x="4365.0" dy="0">Start distributed trace and audit envelope for the full request</tspan></text>
+<rect x="1645.0" y="1174.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="1197.0" text-anchor="middle" class="step">S08</text>
+<rect x="70" y="1224" width="7240" height="66" rx="16" fill="#F1EDFF" stroke="#B8C4D6" stroke-width="2"/>
+<text x="115" y="1266" class="section">B. Security, Context Load, and Agent State Creation</text>
+<line x1="1677.0" y1="1339.0" x2="2103.0" y2="1339.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="1670.0" y="1242.0" width="440" height="89" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="1890.0" y="1266.0" text-anchor="middle" class="msg"><tspan x="1890.0" dy="0">Authenticate managed identity and validate</tspan><tspan x="1890.0" dy="23">Entra ID/RBAC for tenant, app, environment,</tspan><tspan x="1890.0" dy="23">and action scope</tspan></text>
+<rect x="1645.0" y="1322.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="1345.0" text-anchor="middle" class="step">S09</text>
+<line x1="2103.0" y1="1421.0" x2="1677.0" y2="1421.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)" stroke-dasharray="10 8"/>
+<rect x="1670.0" y="1347.0" width="440" height="66" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="1890.0" y="1371.0" text-anchor="middle" class="msg"><tspan x="1890.0" dy="0">Authorization result; deny stops workflow and</tspan><tspan x="1890.0" dy="23">writes audit record</tspan></text>
+<rect x="2105.0" y="1404.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="2134.0" y="1427.0" text-anchor="middle" class="step">S10</text>
+<line x1="1677.0" y1="1503.0" x2="2103.0" y2="1503.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="1670.0" y="1406.0" width="440" height="89" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="1890.0" y="1430.0" text-anchor="middle" class="msg"><tspan x="1890.0" dy="0">Run prompt validation/shielding against</tspan><tspan x="1890.0" dy="23">incoming alert text, tags, comments, and</tspan><tspan x="1890.0" dy="23">external documents</tspan></text>
+<rect x="1645.0" y="1486.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="1509.0" text-anchor="middle" class="step">S11</text>
+<line x1="2103.0" y1="1585.0" x2="1677.0" y2="1585.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)" stroke-dasharray="10 8"/>
+<rect x="1670.0" y="1511.0" width="440" height="66" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="1890.0" y="1535.0" text-anchor="middle" class="msg"><tspan x="1890.0" dy="0">Return sanitized prompt/context payload and</tspan><tspan x="1890.0" dy="23">blocked-field list if any</tspan></text>
+<rect x="2105.0" y="1568.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="2134.0" y="1591.0" text-anchor="middle" class="step">S12</text>
+<line x1="1677.0" y1="1667.0" x2="2553.0" y2="1667.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="1791.0" y="1593.0" width="648" height="66" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="2115.0" y="1617.0" text-anchor="middle" class="msg"><tspan x="2115.0" dy="0">Load HawkEye/HawkAI context: alert history, incidents, RCA, change tickets, deployments,</tspan><tspan x="2115.0" dy="23">maintenance windows, CMDB/topology, prior actions</tspan></text>
+<rect x="1645.0" y="1650.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="1673.0" text-anchor="middle" class="step">S13</text>
+<line x1="2553.0" y1="1749.0" x2="1677.0" y2="1749.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)" stroke-dasharray="10 8"/>
+<rect x="1791.0" y="1698.0" width="648" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="2115.0" y="1722.0" text-anchor="middle" class="msg"><tspan x="2115.0" dy="0">Return current situation context and historical operational context</tspan></text>
+<rect x="2555.0" y="1732.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="2584.0" y="1755.0" text-anchor="middle" class="step">S14</text>
+<line x1="1677.0" y1="1831.0" x2="3003.0" y2="1831.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="1854.0" y="1780.0" width="972" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="2340.0" y="1804.0" text-anchor="middle" class="msg"><tspan x="2340.0" dy="0">Initial retrieval for known situation signatures, noise patterns, runbooks, and RCA references</tspan></text>
+<rect x="1645.0" y="1814.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="1837.0" text-anchor="middle" class="step">S15</text>
+<line x1="3003.0" y1="1913.0" x2="1677.0" y2="1913.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)" stroke-dasharray="10 8"/>
+<rect x="1854.0" y="1862.0" width="972" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="2340.0" y="1886.0" text-anchor="middle" class="msg"><tspan x="2340.0" dy="0">Return top-ranked grounding references and citations</tspan></text>
+<rect x="3005.0" y="1896.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="3034.0" y="1919.0" text-anchor="middle" class="step">S16</text>
+<line x1="1677.0" y1="1995.0" x2="3453.0" y2="1995.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="2075.0" y="1944.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="2565.0" y="1968.0" text-anchor="middle" class="msg"><tspan x="2565.0" dy="0">Save context snapshot, retrieval references, input hashes, and initial workflow state</tspan></text>
+<rect x="1645.0" y="1978.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="2001.0" text-anchor="middle" class="step">S17</text>
+<line x1="1677.0" y1="2077.0" x2="3903.0" y2="2077.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="2300.0" y="2026.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="2790.0" y="2050.0" text-anchor="middle" class="msg"><tspan x="2790.0" dy="0">Route to Noise Filter Agent</tspan></text>
+<rect x="1645.0" y="2060.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="2083.0" text-anchor="middle" class="step">S18</text>
+<rect x="120" y="2118" width="7140" height="56" rx="14" fill="#FFF8E6" stroke="#D89E38" stroke-width="2"/>
+<text x="148" y="2144" text-anchor="start" class="note"><tspan x="148" dy="0">Operational mode controls behavior: Shadow = insights only; Assisted = recommendations + HITL; Autonomous = selected pre-approved scenarios only.</tspan></text>
+<rect x="70" y="2182" width="7240" height="66" rx="16" fill="#ECFDF3" stroke="#B8C4D6" stroke-width="2"/>
+<text x="115" y="2224" class="section">C. Noise Filter / Zero-Score Logic</text>
+<line x1="3903.0" y1="2297.0" x2="2577.0" y2="2297.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="2754.0" y="2223.0" width="972" height="66" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3240.0" y="2247.0" text-anchor="middle" class="msg"><tspan x="3240.0" dy="0">Check duplicate/appended alert, existing root situation, maintenance window, known transient pattern,</tspan><tspan x="3240.0" dy="23">downstream symptom</tspan></text>
+<rect x="3905.0" y="2280.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="3934.0" y="2303.0" text-anchor="middle" class="step">S19</text>
+<line x1="3903.0" y1="2379.0" x2="3027.0" y2="2379.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="3141.0" y="2328.0" width="648" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3465.0" y="2352.0" text-anchor="middle" class="msg"><tspan x="3465.0" dy="0">Retrieve known false positives, auto-resolving patterns, and historical suppressions</tspan></text>
+<rect x="3905.0" y="2362.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="3934.0" y="2385.0" text-anchor="middle" class="step">S20</text>
+<line x1="3027.0" y1="2461.0" x2="3903.0" y2="2461.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)" stroke-dasharray="10 8"/>
+<rect x="3141.0" y="2410.0" width="648" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3465.0" y="2434.0" text-anchor="middle" class="msg"><tspan x="3465.0" dy="0">Return matching suppressible patterns and evidence references</tspan></text>
+<rect x="2995.0" y="2444.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="3024.0" y="2467.0" text-anchor="middle" class="step">S21</text>
+<line x1="3903.0" y1="2543.0" x2="2127.0" y2="2543.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="2525.0" y="2492.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3015.0" y="2516.0" text-anchor="middle" class="msg"><tspan x="3015.0" dy="0">Verify zero-score suppression policy and Graze clear/suppress tool authorization</tspan></text>
+<rect x="3905.0" y="2526.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="3934.0" y="2549.0" text-anchor="middle" class="step">S22</text>
+<line x1="2127.0" y1="2625.0" x2="3903.0" y2="2625.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)" stroke-dasharray="10 8"/>
+<rect x="2525.0" y="2574.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3015.0" y="2598.0" text-anchor="middle" class="msg"><tspan x="3015.0" dy="0">Return policy/tool decision for suppression</tspan></text>
+<rect x="2095.0" y="2608.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="2124.0" y="2631.0" text-anchor="middle" class="step">S23</text>
+<line x1="3903.0" y1="2707.0" x2="1677.0" y2="2707.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)" stroke-dasharray="10 8"/>
+<rect x="2300.0" y="2656.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="2790.0" y="2680.0" text-anchor="middle" class="msg"><tspan x="2790.0" dy="0">Return noise score, reason codes, evidence IDs, and suppression recommendation</tspan></text>
+<rect x="3905.0" y="2690.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="3934.0" y="2713.0" text-anchor="middle" class="step">S24</text>
+<line x1="1677.0" y1="2789.0" x2="3453.0" y2="2789.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="2075.0" y="2738.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="2565.0" y="2762.0" text-anchor="middle" class="msg"><tspan x="2565.0" dy="0">Persist noise-agent input/output, prompt hash, retrieved evidence, tool checks, and score</tspan></text>
+<rect x="1645.0" y="2772.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="2795.0" text-anchor="middle" class="step">S25</text>
+<rect x="110" y="2828" width="7160" height="46" rx="14" fill="#FFF1F2" stroke="#FB7185" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="135" y="2860" class="branch">Conditional path: S26 Score = 0 / Non-actionable alert</text>
+<line x1="1677.0" y1="2929.0" x2="6153.0" y2="2929.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="3425.0" y="2878.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3915.0" y="2902.0" text-anchor="middle" class="msg"><tspan x="3915.0" dy="0">Request Graze suppress/clear with reason code, evidencePackId, idempotencyKey</tspan></text>
+<rect x="1645.0" y="2912.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="2935.0" text-anchor="middle" class="step">S27</text>
+<line x1="6153.0" y1="3011.0" x2="777.0" y2="3011.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="2975.0" y="2960.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3465.0" y="2984.0" text-anchor="middle" class="msg"><tspan x="3465.0" dy="0">Invoke Moogsoft Graze API to clear/suppress/update alert or Situation</tspan></text>
+<rect x="6155.0" y="2994.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="6184.0" y="3017.0" text-anchor="middle" class="step">S28</text>
+<line x1="777.0" y1="3093.0" x2="6153.0" y2="3093.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)" stroke-dasharray="10 8"/>
+<rect x="2975.0" y="3042.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3465.0" y="3066.0" text-anchor="middle" class="msg"><tspan x="3465.0" dy="0">Return Graze result and updated Situation status</tspan></text>
+<rect x="745.0" y="3076.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="774.0" y="3099.0" text-anchor="middle" class="step">S29</text>
+<line x1="6153.0" y1="3175.0" x2="2577.0" y2="3175.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="3875.0" y="3124.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="4365.0" y="3148.0" text-anchor="middle" class="msg"><tspan x="4365.0" dy="0">Save cleared/suppressed status and decision metadata in HawkEye/HawkAI DB</tspan></text>
+<rect x="6155.0" y="3158.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="6184.0" y="3181.0" text-anchor="middle" class="step">S30</text>
+<line x1="6153.0" y1="3257.0" x2="5727.0" y2="3257.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="5720.0" y="3183.0" width="440" height="66" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="5940.0" y="3207.0" text-anchor="middle" class="msg"><tspan x="5940.0" dy="0">Stream dashboard/SignalR update and optional</tspan><tspan x="5940.0" dy="23">Moogsoft discussion/comment</tspan></text>
+<rect x="6155.0" y="3240.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="6184.0" y="3263.0" text-anchor="middle" class="step">S31</text>
+<line x1="6177.0" y1="3339.0" x2="7053.0" y2="3339.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="6291.0" y="3288.0" width="648" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="6615.0" y="3312.0" text-anchor="middle" class="msg"><tspan x="6615.0" dy="0">Write audit event and metric: auto-suppressed / noise-reduced</tspan></text>
+<rect x="6145.0" y="3322.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="6174.0" y="3345.0" text-anchor="middle" class="step">S32</text>
+<line x1="1677.0" y1="3421.0" x2="3453.0" y2="3421.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="2075.0" y="3370.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="2565.0" y="3394.0" text-anchor="middle" class="msg"><tspan x="2565.0" dy="0">Mark workflow COMPLETED_NOISE_SUPPRESSED and archive final state</tspan></text>
+<rect x="1645.0" y="3404.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="3427.0" text-anchor="middle" class="step">S33</text>
+<rect x="110" y="3460" width="7160" height="46" rx="14" fill="#FFF1F2" stroke="#FB7185" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="135" y="3492" class="branch">Conditional path: S34 Score &gt; 0 / Actionable signal remains</text>
+<line x1="1677.0" y1="3561.0" x2="4353.0" y2="3561.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="2525.0" y="3510.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3015.0" y="3534.0" text-anchor="middle" class="msg"><tspan x="3015.0" dy="0">Route to Correlation Agent with alert, service, environment, and lookback policy</tspan></text>
+<rect x="1645.0" y="3544.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="3567.0" text-anchor="middle" class="step">S35</text>
+<rect x="70" y="3594" width="7240" height="66" rx="16" fill="#FFF7E6" stroke="#B8C4D6" stroke-width="2"/>
+<text x="115" y="3636" class="section">D. Change Correlation and RAG Diagnosis</text>
+<line x1="4353.0" y1="3709.0" x2="2577.0" y2="3709.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="2975.0" y="3635.0" width="980" height="66" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3465.0" y="3659.0" text-anchor="middle" class="msg"><tspan x="3465.0" dy="0">Query recent changes: 24h lookback, CI/CD metadata, GitHub/GitLab/Azure DevOps, IaC changes, Azure</tspan><tspan x="3465.0" dy="23">activity logs, change tickets/docs</tspan></text>
+<rect x="4355.0" y="3692.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="4384.0" y="3715.0" text-anchor="middle" class="step">S36</text>
+<line x1="2577.0" y1="3791.0" x2="4353.0" y2="3791.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)" stroke-dasharray="10 8"/>
+<rect x="2975.0" y="3740.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3465.0" y="3764.0" text-anchor="middle" class="msg"><tspan x="3465.0" dy="0">Return candidate changes with time, service, owner, risk, approval window, and change identifiers</tspan></text>
+<rect x="2545.0" y="3774.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="2574.0" y="3797.0" text-anchor="middle" class="step">S37</text>
+<line x1="4353.0" y1="3873.0" x2="3027.0" y2="3873.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="3204.0" y="3822.0" width="972" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3690.0" y="3846.0" text-anchor="middle" class="msg"><tspan x="3690.0" dy="0">Retrieve change documents, commit/deploy context, and incidents triggered by similar changes</tspan></text>
+<rect x="4355.0" y="3856.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="4384.0" y="3879.0" text-anchor="middle" class="step">S38</text>
+<line x1="3027.0" y1="3955.0" x2="4353.0" y2="3955.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)" stroke-dasharray="10 8"/>
+<rect x="3204.0" y="3904.0" width="972" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3690.0" y="3928.0" text-anchor="middle" class="msg"><tspan x="3690.0" dy="0">Return ranked change-related evidence</tspan></text>
+<rect x="2995.0" y="3938.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="3024.0" y="3961.0" text-anchor="middle" class="step">S39</text>
+<line x1="4353.0" y1="4037.0" x2="1677.0" y2="4037.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)" stroke-dasharray="10 8"/>
+<rect x="2525.0" y="3963.0" width="980" height="66" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3015.0" y="3987.0" text-anchor="middle" class="msg"><tspan x="3015.0" dy="0">Return mapping: alert -&gt; commit/deployment/config change, probable trigger, correlation confidence, and</tspan><tspan x="3015.0" dy="23">evidence refs</tspan></text>
+<rect x="4355.0" y="4020.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="4384.0" y="4043.0" text-anchor="middle" class="step">S40</text>
+<line x1="1677.0" y1="4119.0" x2="3453.0" y2="4119.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="2075.0" y="4068.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="2565.0" y="4092.0" text-anchor="middle" class="msg"><tspan x="2565.0" dy="0">Save correlation result, candidate changes, confidence, and evidence</tspan></text>
+<rect x="1645.0" y="4102.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="4125.0" text-anchor="middle" class="step">S41</text>
+<line x1="1677.0" y1="4201.0" x2="4803.0" y2="4201.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="2750.0" y="4150.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3240.0" y="4174.0" text-anchor="middle" class="msg"><tspan x="3240.0" dy="0">Route to Diagnostic Agent with situation + correlation evidence</tspan></text>
+<rect x="1645.0" y="4184.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="4207.0" text-anchor="middle" class="step">S42</text>
+<line x1="4803.0" y1="4283.0" x2="3027.0" y2="4283.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="3425.0" y="4209.0" width="980" height="66" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3915.0" y="4233.0" text-anchor="middle" class="msg"><tspan x="3915.0" dy="0">Run hybrid RAG query using symptom, service, severity, environment, correlated change, known RCA, and</tspan><tspan x="3915.0" dy="23">runbook terms</tspan></text>
+<rect x="4805.0" y="4266.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="4834.0" y="4289.0" text-anchor="middle" class="step">S43</text>
+<line x1="3027.0" y1="4365.0" x2="4803.0" y2="4365.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)" stroke-dasharray="10 8"/>
+<rect x="3425.0" y="4314.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3915.0" y="4338.0" text-anchor="middle" class="msg"><tspan x="3915.0" dy="0">Return semantic-ranked similar incidents, RCA docs, runbooks, logs/metrics refs, proven remediation steps</tspan></text>
+<rect x="2995.0" y="4348.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="3024.0" y="4371.0" text-anchor="middle" class="step">S44</text>
+<line x1="4803.0" y1="4447.0" x2="2577.0" y2="4447.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="3200.0" y="4396.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3690.0" y="4420.0" text-anchor="middle" class="msg"><tspan x="3690.0" dy="0">Fetch current incident state, previous escalations, app owner/SME mapping, dependency/topology context</tspan></text>
+<rect x="4805.0" y="4430.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="4834.0" y="4453.0" text-anchor="middle" class="step">S45</text>
+<line x1="2577.0" y1="4529.0" x2="4803.0" y2="4529.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)" stroke-dasharray="10 8"/>
+<rect x="3200.0" y="4478.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3690.0" y="4502.0" text-anchor="middle" class="msg"><tspan x="3690.0" dy="0">Return operational context and ownership data</tspan></text>
+<rect x="2545.0" y="4512.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="2574.0" y="4535.0" text-anchor="middle" class="step">S46</text>
+<line x1="4803.0" y1="4611.0" x2="1677.0" y2="4611.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)" stroke-dasharray="10 8"/>
+<rect x="2750.0" y="4560.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3240.0" y="4584.0" text-anchor="middle" class="msg"><tspan x="3240.0" dy="0">Return RCA hypothesis, likely root cause, impact analysis, evidence pack, and confidence inputs</tspan></text>
+<rect x="4805.0" y="4594.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="4834.0" y="4617.0" text-anchor="middle" class="step">S47</text>
+<line x1="1677.0" y1="4693.0" x2="3453.0" y2="4693.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="2075.0" y="4642.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="2565.0" y="4666.0" text-anchor="middle" class="msg"><tspan x="2565.0" dy="0">Save evidence pack draft, RCA hypothesis, retrieved docs, and diagnostic trace</tspan></text>
+<rect x="1645.0" y="4676.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="4699.0" text-anchor="middle" class="step">S48</text>
+<rect x="70" y="4726" width="7240" height="66" rx="16" fill="#FFF0F0" stroke="#B8C4D6" stroke-width="2"/>
+<text x="115" y="4768" class="section">E. Remediation Planning and Confidence Decision</text>
+<line x1="1677.0" y1="4841.0" x2="5253.0" y2="4841.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="2975.0" y="4790.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3465.0" y="4814.0" text-anchor="middle" class="msg"><tspan x="3465.0" dy="0">Route RCA + evidence pack to Remediation Agent</tspan></text>
+<rect x="1645.0" y="4824.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="4847.0" text-anchor="middle" class="step">S49</text>
+<line x1="5253.0" y1="4923.0" x2="2577.0" y2="4923.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="3425.0" y="4849.0" width="980" height="66" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3915.0" y="4873.0" text-anchor="middle" class="msg"><tspan x="3915.0" dy="0">Retrieve approved action catalog, MFOO runbook mappings, known scripts, prerequisites, rollback</tspan><tspan x="3915.0" dy="23">instructions, prior outcomes</tspan></text>
+<rect x="5255.0" y="4906.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="5284.0" y="4929.0" text-anchor="middle" class="step">S50</text>
+<line x1="2577.0" y1="5005.0" x2="5253.0" y2="5005.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)" stroke-dasharray="10 8"/>
+<rect x="3425.0" y="4954.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3915.0" y="4978.0" text-anchor="middle" class="msg"><tspan x="3915.0" dy="0">Return candidate actions and historical success/failure data</tspan></text>
+<rect x="2545.0" y="4988.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="2574.0" y="5011.0" text-anchor="middle" class="step">S51</text>
+<line x1="5253.0" y1="5087.0" x2="2127.0" y2="5087.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="3200.0" y="5013.0" width="980" height="66" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3690.0" y="5037.0" text-anchor="middle" class="msg"><tspan x="3690.0" dy="0">Validate action intent against tool allowlist, RBAC, environment, business criticality, policy</tspan><tspan x="3690.0" dy="23">constraints</tspan></text>
+<rect x="5255.0" y="5070.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="5284.0" y="5093.0" text-anchor="middle" class="step">S52</text>
+<line x1="2127.0" y1="5169.0" x2="5253.0" y2="5169.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)" stroke-dasharray="10 8"/>
+<rect x="3200.0" y="5118.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3690.0" y="5142.0" text-anchor="middle" class="msg"><tspan x="3690.0" dy="0">Return allowed/blocked actions and required approval mode</tspan></text>
+<rect x="2095.0" y="5152.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="2124.0" y="5175.0" text-anchor="middle" class="step">S53</text>
+<line x1="5253.0" y1="5251.0" x2="1677.0" y2="5251.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)" stroke-dasharray="10 8"/>
+<rect x="2975.0" y="5177.0" width="980" height="66" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3465.0" y="5201.0" text-anchor="middle" class="msg"><tspan x="3465.0" dy="0">Return remediation plan, prerequisites, blast-radius notes, rollback plan, expected outcome, and</tspan><tspan x="3465.0" dy="23">confidence score</tspan></text>
+<rect x="5255.0" y="5234.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="5284.0" y="5257.0" text-anchor="middle" class="step">S54</text>
+<line x1="1677.0" y1="5333.0" x2="3453.0" y2="5333.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="2075.0" y="5282.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="2565.0" y="5306.0" text-anchor="middle" class="msg"><tspan x="2565.0" dy="0">Save remediation plan, confidence band, decision basis, blocked action list, and evidencePackId</tspan></text>
+<rect x="1645.0" y="5316.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="5339.0" text-anchor="middle" class="step">S55</text>
+<line x1="1677.0" y1="5415.0" x2="7053.0" y2="5415.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="3875.0" y="5364.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="4365.0" y="5388.0" text-anchor="middle" class="msg"><tspan x="4365.0" dy="0">Record triage latency, RCA latency, confidence band, and routing decision</tspan></text>
+<rect x="1645.0" y="5398.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="5421.0" text-anchor="middle" class="step">S56</text>
+<rect x="70" y="5448" width="7240" height="66" rx="16" fill="#F5F5F5" stroke="#B8C4D6" stroke-width="2"/>
+<text x="115" y="5490" class="section">F. Conditional Execution Path: Advisory Only / HITL / Autonomous</text>
+<rect x="110" y="5520" width="7160" height="46" rx="14" fill="#FFF1F2" stroke="#FB7185" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="135" y="5552" class="branch">Conditional path: S57 Confidence &lt; 85% OR policy blocks remediation</text>
+<line x1="1677.0" y1="5621.0" x2="5703.0" y2="5621.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="3200.0" y="5570.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3690.0" y="5594.0" text-anchor="middle" class="msg"><tspan x="3690.0" dy="0">Publish advisory-only result: RCA, evidence pack, recommended manual steps, risk/impact, no execution</tspan></text>
+<rect x="1645.0" y="5604.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="5627.0" text-anchor="middle" class="step">S58</text>
+<line x1="1677.0" y1="5703.0" x2="6153.0" y2="5703.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="3425.0" y="5652.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3915.0" y="5676.0" text-anchor="middle" class="msg"><tspan x="3915.0" dy="0">Request Moogsoft comment/update with advisory state and evidence link</tspan></text>
+<rect x="1645.0" y="5686.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="5709.0" text-anchor="middle" class="step">S59</text>
+<line x1="6153.0" y1="5785.0" x2="777.0" y2="5785.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="2975.0" y="5734.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3465.0" y="5758.0" text-anchor="middle" class="msg"><tspan x="3465.0" dy="0">Add Situation comment, recommendation, owner/SME routing, and evidencePackId; do not clear alert</tspan></text>
+<rect x="6155.0" y="5768.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="6184.0" y="5791.0" text-anchor="middle" class="step">S60</text>
+<line x1="1677.0" y1="5867.0" x2="3453.0" y2="5867.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="2075.0" y="5816.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="2565.0" y="5840.0" text-anchor="middle" class="msg"><tspan x="2565.0" dy="0">Mark state=ADVISORY_ONLY and wait for SME/manual resolution if needed</tspan></text>
+<rect x="1645.0" y="5850.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="5873.0" text-anchor="middle" class="step">S61</text>
+<line x1="1677.0" y1="5949.0" x2="7053.0" y2="5949.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="3875.0" y="5898.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="4365.0" y="5922.0" text-anchor="middle" class="msg"><tspan x="4365.0" dy="0">Record advisory metric and unresolved/handed-off status</tspan></text>
+<rect x="1645.0" y="5932.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="5955.0" text-anchor="middle" class="step">S62</text>
+<rect x="110" y="5988" width="7160" height="46" rx="14" fill="#FFF1F2" stroke="#FB7185" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="135" y="6020" class="branch">Conditional path: S63 Confidence 85-96% / Human approval required</text>
+<line x1="1677.0" y1="6089.0" x2="5703.0" y2="6089.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="3200.0" y="6038.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3690.0" y="6062.0" text-anchor="middle" class="msg"><tspan x="3690.0" dy="0">Send Teams approval card + HawkEye dashboard deep link + evidence pack + impact + rollback plan</tspan></text>
+<rect x="1645.0" y="6072.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="6095.0" text-anchor="middle" class="step">S64</text>
+<line x1="5703.0" y1="6171.0" x2="1677.0" y2="6171.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="3200.0" y="6120.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3690.0" y="6144.0" text-anchor="middle" class="msg"><tspan x="3690.0" dy="0">Optional operator asks for explanation, more logs, or comparable incidents</tspan></text>
+<rect x="5705.0" y="6154.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="5734.0" y="6177.0" text-anchor="middle" class="step">S65</text>
+<line x1="1677.0" y1="6253.0" x2="3003.0" y2="6253.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="1854.0" y="6202.0" width="972" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="2340.0" y="6226.0" text-anchor="middle" class="msg"><tspan x="2340.0" dy="0">Retrieve extra explanation context if operator asks &quot;why this action?&quot;</tspan></text>
+<rect x="1645.0" y="6236.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="6259.0" text-anchor="middle" class="step">S66</text>
+<line x1="3003.0" y1="6335.0" x2="1677.0" y2="6335.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)" stroke-dasharray="10 8"/>
+<rect x="1854.0" y="6284.0" width="972" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="2340.0" y="6308.0" text-anchor="middle" class="msg"><tspan x="2340.0" dy="0">Return explanation support and source references</tspan></text>
+<rect x="3005.0" y="6318.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="3034.0" y="6341.0" text-anchor="middle" class="step">S67</text>
+<line x1="1677.0" y1="6417.0" x2="5703.0" y2="6417.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="3200.0" y="6366.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3690.0" y="6390.0" text-anchor="middle" class="msg"><tspan x="3690.0" dy="0">Stream explanation through SignalR/dashboard</tspan></text>
+<rect x="1645.0" y="6400.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="6423.0" text-anchor="middle" class="step">S68</text>
+<line x1="5703.0" y1="6499.0" x2="1677.0" y2="6499.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)" stroke-dasharray="10 8"/>
+<rect x="3200.0" y="6448.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3690.0" y="6472.0" text-anchor="middle" class="msg"><tspan x="3690.0" dy="0">Operator approves, rejects, modifies action, or approval times out</tspan></text>
+<rect x="5705.0" y="6482.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="5734.0" y="6505.0" text-anchor="middle" class="step">S69</text>
+<line x1="1677.0" y1="6581.0" x2="3453.0" y2="6581.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="2075.0" y="6530.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="2565.0" y="6554.0" text-anchor="middle" class="msg"><tspan x="2565.0" dy="0">Persist approver identity, timestamp, decision, comments, and modified parameters</tspan></text>
+<rect x="1645.0" y="6564.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="6587.0" text-anchor="middle" class="step">S70</text>
+<rect x="110" y="6620" width="7160" height="46" rx="14" fill="#FFF1F2" stroke="#FB7185" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="135" y="6652" class="branch">Conditional path: S71 Rejected or timed out</text>
+<line x1="1677.0" y1="6721.0" x2="6153.0" y2="6721.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="3425.0" y="6670.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3915.0" y="6694.0" text-anchor="middle" class="msg"><tspan x="3915.0" dy="0">Update Moogsoft with rejection/timeout/advisory state</tspan></text>
+<rect x="1645.0" y="6704.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="6727.0" text-anchor="middle" class="step">S72</text>
+<line x1="6153.0" y1="6803.0" x2="777.0" y2="6803.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="2975.0" y="6752.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3465.0" y="6776.0" text-anchor="middle" class="msg"><tspan x="3465.0" dy="0">Add comment and keep Situation open/escalated</tspan></text>
+<rect x="6155.0" y="6786.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="6184.0" y="6809.0" text-anchor="middle" class="step">S73</text>
+<line x1="1677.0" y1="6885.0" x2="7053.0" y2="6885.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="3875.0" y="6834.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="4365.0" y="6858.0" text-anchor="middle" class="msg"><tspan x="4365.0" dy="0">Record HITL rejection/timeout metric</tspan></text>
+<rect x="1645.0" y="6868.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="6891.0" text-anchor="middle" class="step">S74</text>
+<rect x="110" y="6924" width="7160" height="46" rx="14" fill="#FFF1F2" stroke="#FB7185" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="135" y="6956" class="branch">Conditional path: S75 Approved or modified</text>
+<line x1="1677.0" y1="7025.0" x2="2103.0" y2="7025.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="1670.0" y="6951.0" width="440" height="66" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="1890.0" y="6975.0" text-anchor="middle" class="msg"><tspan x="1890.0" dy="0">Run final policy gate with approved/modified</tspan><tspan x="1890.0" dy="23">remediation payload</tspan></text>
+<rect x="1645.0" y="7008.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="7031.0" text-anchor="middle" class="step">S76</text>
+<rect x="110" y="7064" width="7160" height="46" rx="14" fill="#FFF1F2" stroke="#FB7185" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="135" y="7096" class="branch">Conditional path: S77 Confidence &gt;= 97% and scenario is pre-approved</text>
+<line x1="1677.0" y1="7165.0" x2="2103.0" y2="7165.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="1670.0" y="7045.0" width="440" height="112" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="1890.0" y="7069.0" text-anchor="middle" class="msg"><tspan x="1890.0" dy="0">Run autonomous gate: RBAC, action allowlist,</tspan><tspan x="1890.0" dy="23">maintenance/freeze window, business calendar,</tspan><tspan x="1890.0" dy="23">service criticality, blast radius,</tspan><tspan x="1890.0" dy="23">concurrency, idempotency</tspan></text>
+<rect x="1645.0" y="7148.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="7171.0" text-anchor="middle" class="step">S78</text>
+<rect x="70" y="7198" width="7240" height="66" rx="16" fill="#EAFBFC" stroke="#B8C4D6" stroke-width="2"/>
+<text x="115" y="7240" class="section">G. Final Policy Gate and Remediation Execution</text>
+<line x1="2127.0" y1="7313.0" x2="2553.0" y2="7313.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="2120.0" y="7193.0" width="440" height="112" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="2340.0" y="7217.0" text-anchor="middle" class="msg"><tspan x="2340.0" dy="0">Validate maintenance window, freeze window,</tspan><tspan x="2340.0" dy="23">business calendar, topology/dependency</tspan><tspan x="2340.0" dy="23">impact, active incidents, and change</tspan><tspan x="2340.0" dy="23">restrictions</tspan></text>
+<rect x="2095.0" y="7296.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="2124.0" y="7319.0" text-anchor="middle" class="step">S79</text>
+<line x1="2553.0" y1="7395.0" x2="2127.0" y2="7395.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)" stroke-dasharray="10 8"/>
+<rect x="2120.0" y="7344.0" width="440" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="2340.0" y="7368.0" text-anchor="middle" class="msg"><tspan x="2340.0" dy="0">Return policy context and risk/impact signals</tspan></text>
+<rect x="2555.0" y="7378.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="2584.0" y="7401.0" text-anchor="middle" class="step">S80</text>
+<line x1="2103.0" y1="7477.0" x2="1677.0" y2="7477.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)" stroke-dasharray="10 8"/>
+<rect x="1670.0" y="7403.0" width="440" height="66" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="1890.0" y="7427.0" text-anchor="middle" class="msg"><tspan x="1890.0" dy="0">Return final allow/block decision and policy</tspan><tspan x="1890.0" dy="23">evidence</tspan></text>
+<rect x="2105.0" y="7460.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="2134.0" y="7483.0" text-anchor="middle" class="step">S81</text>
+<rect x="110" y="7516" width="7160" height="46" rx="14" fill="#FFF1F2" stroke="#FB7185" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="135" y="7548" class="branch">Conditional path: S82 Final gate blocks execution</text>
+<line x1="1677.0" y1="7617.0" x2="5703.0" y2="7617.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="3200.0" y="7566.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3690.0" y="7590.0" text-anchor="middle" class="msg"><tspan x="3690.0" dy="0">Downgrade to HITL/advisory with exact policy-block reason</tspan></text>
+<rect x="1645.0" y="7600.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="7623.0" text-anchor="middle" class="step">S83</text>
+<line x1="1677.0" y1="7699.0" x2="3453.0" y2="7699.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="2075.0" y="7648.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="2565.0" y="7672.0" text-anchor="middle" class="msg"><tspan x="2565.0" dy="0">Save blocked decision and policy evidence</tspan></text>
+<rect x="1645.0" y="7682.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="7705.0" text-anchor="middle" class="step">S84</text>
+<line x1="1677.0" y1="7781.0" x2="7053.0" y2="7781.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="3875.0" y="7730.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="4365.0" y="7754.0" text-anchor="middle" class="msg"><tspan x="4365.0" dy="0">Record policy-blocked remediation metric</tspan></text>
+<rect x="1645.0" y="7764.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="7787.0" text-anchor="middle" class="step">S85</text>
+<rect x="110" y="7820" width="7160" height="46" rx="14" fill="#FFF1F2" stroke="#FB7185" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="135" y="7852" class="branch">Conditional path: S86 Final gate allows execution</text>
+<line x1="1677.0" y1="7921.0" x2="6153.0" y2="7921.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="3425.0" y="7847.0" width="980" height="66" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3915.0" y="7871.0" text-anchor="middle" class="msg"><tspan x="3915.0" dy="0">Start Durable Functions orchestration with runbookId, payload, evidencePackId, idempotencyKey,</tspan><tspan x="3915.0" dy="23">rollbackPlan</tspan></text>
+<rect x="1645.0" y="7904.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="7927.0" text-anchor="middle" class="step">S87</text>
+<line x1="6153.0" y1="8003.0" x2="5727.0" y2="8003.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="5720.0" y="7929.0" width="440" height="66" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="5940.0" y="7953.0" text-anchor="middle" class="msg"><tspan x="5940.0" dy="0">Stream status: remediation started / pending</tspan><tspan x="5940.0" dy="23">/ running</tspan></text>
+<rect x="6155.0" y="7986.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="6184.0" y="8009.0" text-anchor="middle" class="step">S88</text>
+<line x1="6153.0" y1="8085.0" x2="777.0" y2="8085.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="2975.0" y="8034.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3465.0" y="8058.0" text-anchor="middle" class="msg"><tspan x="3465.0" dy="0">Add Moogsoft comment: remediation in progress with traceId and evidencePackId</tspan></text>
+<rect x="6155.0" y="8068.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="6184.0" y="8091.0" text-anchor="middle" class="step">S89</text>
+<line x1="6177.0" y1="8167.0" x2="6603.0" y2="8167.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="6170.0" y="8070.0" width="440" height="89" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="6390.0" y="8094.0" text-anchor="middle" class="msg"><tspan x="6390.0" dy="0">Invoke approved MFOO healing script/runbook</tspan><tspan x="6390.0" dy="23">only; application infrastructure access</tspan><tspan x="6390.0" dy="23">remains through MFOO boundary</tspan></text>
+<rect x="6145.0" y="8150.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="6174.0" y="8173.0" text-anchor="middle" class="step">S90</text>
+<line x1="6603.0" y1="8249.0" x2="6177.0" y2="8249.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)" stroke-dasharray="10 8"/>
+<rect x="6170.0" y="8152.0" width="440" height="89" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="6390.0" y="8176.0" text-anchor="middle" class="msg"><tspan x="6390.0" dy="0">Return execution result, run logs, status,</tspan><tspan x="6390.0" dy="23">error code if any, rollback token if</tspan><tspan x="6390.0" dy="23">applicable</tspan></text>
+<rect x="6605.0" y="8232.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="6634.0" y="8255.0" text-anchor="middle" class="step">S91</text>
+<line x1="6153.0" y1="8331.0" x2="1677.0" y2="8331.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)" stroke-dasharray="10 8"/>
+<rect x="3425.0" y="8280.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3915.0" y="8304.0" text-anchor="middle" class="msg"><tspan x="3915.0" dy="0">Return execution outcome and run logs</tspan></text>
+<rect x="6155.0" y="8314.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="6184.0" y="8337.0" text-anchor="middle" class="step">S92</text>
+<rect x="70" y="8364" width="7240" height="66" rx="16" fill="#EFFAF0" stroke="#B8C4D6" stroke-width="2"/>
+<text x="115" y="8406" class="section">H. Post-Remediation Validation, Rollback, and Recovery Confirmation</text>
+<line x1="1677.0" y1="8479.0" x2="4803.0" y2="8479.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="2750.0" y="8428.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3240.0" y="8452.0" text-anchor="middle" class="msg"><tspan x="3240.0" dy="0">Trigger validation workflow using expected recovery signals and success criteria</tspan></text>
+<rect x="1645.0" y="8462.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="8485.0" text-anchor="middle" class="step">S93</text>
+<line x1="4803.0" y1="8561.0" x2="327.0" y2="8561.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="2075.0" y="8510.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="2565.0" y="8534.0" text-anchor="middle" class="msg"><tspan x="2565.0" dy="0">Poll fresh logs/metrics/synthetic checks/health checks/Azure Monitor signals after cooldown</tspan></text>
+<rect x="4805.0" y="8544.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="4834.0" y="8567.0" text-anchor="middle" class="step">S94</text>
+<line x1="4803.0" y1="8643.0" x2="777.0" y2="8643.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="2300.0" y="8592.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="2790.0" y="8616.0" text-anchor="middle" class="msg"><tspan x="2790.0" dy="0">Check alert status, Situation state, related alerts, recurrence, and Moogsoft updates</tspan></text>
+<rect x="4805.0" y="8626.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="4834.0" y="8649.0" text-anchor="middle" class="step">S95</text>
+<line x1="4803.0" y1="8725.0" x2="2577.0" y2="8725.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="3200.0" y="8674.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3690.0" y="8698.0" text-anchor="middle" class="msg"><tspan x="3690.0" dy="0">Compare baseline, dependency/topology state, incident state, and related service health</tspan></text>
+<rect x="4805.0" y="8708.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="4834.0" y="8731.0" text-anchor="middle" class="step">S96</text>
+<line x1="2577.0" y1="8807.0" x2="4803.0" y2="8807.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)" stroke-dasharray="10 8"/>
+<rect x="3200.0" y="8756.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3690.0" y="8780.0" text-anchor="middle" class="msg"><tspan x="3690.0" dy="0">Return validation context</tspan></text>
+<rect x="2545.0" y="8790.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="2574.0" y="8813.0" text-anchor="middle" class="step">S97</text>
+<line x1="4803.0" y1="8889.0" x2="1677.0" y2="8889.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)" stroke-dasharray="10 8"/>
+<rect x="2750.0" y="8838.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3240.0" y="8862.0" text-anchor="middle" class="msg"><tspan x="3240.0" dy="0">Return validation result: success, partial recovery, failure, or recurrence</tspan></text>
+<rect x="4805.0" y="8872.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="4834.0" y="8895.0" text-anchor="middle" class="step">S98</text>
+<rect x="110" y="8928" width="7160" height="46" rx="14" fill="#FFF1F2" stroke="#FB7185" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="135" y="8960" class="branch">Conditional path: S99 Validation success</text>
+<line x1="1677.0" y1="9029.0" x2="6153.0" y2="9029.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="3425.0" y="8978.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3915.0" y="9002.0" text-anchor="middle" class="msg"><tspan x="3915.0" dy="0">Request final Moogsoft resolve/close/update and evidence link</tspan></text>
+<rect x="1645.0" y="9012.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="9035.0" text-anchor="middle" class="step">S100</text>
+<line x1="6153.0" y1="9111.0" x2="777.0" y2="9111.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="2975.0" y="9060.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3465.0" y="9084.0" text-anchor="middle" class="msg"><tspan x="3465.0" dy="0">Update/resolve Situation through Graze API</tspan></text>
+<rect x="6155.0" y="9094.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="6184.0" y="9117.0" text-anchor="middle" class="step">S101</text>
+<line x1="1677.0" y1="9193.0" x2="5703.0" y2="9193.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="3200.0" y="9142.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3690.0" y="9166.0" text-anchor="middle" class="msg"><tspan x="3690.0" dy="0">Stream recovered status and final evidence pack to dashboard/Teams</tspan></text>
+<rect x="1645.0" y="9176.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="9199.0" text-anchor="middle" class="step">S102</text>
+<line x1="1677.0" y1="9275.0" x2="3453.0" y2="9275.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="2075.0" y="9224.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="2565.0" y="9248.0" text-anchor="middle" class="msg"><tspan x="2565.0" dy="0">Save success outcome, validation signals, runtime logs, and remediation duration</tspan></text>
+<rect x="1645.0" y="9258.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="9281.0" text-anchor="middle" class="step">S103</text>
+<rect x="110" y="9314" width="7160" height="46" rx="14" fill="#FFF1F2" stroke="#FB7185" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="135" y="9346" class="branch">Conditional path: S104 Validation failure or recurrence</text>
+<line x1="1677.0" y1="9415.0" x2="2103.0" y2="9415.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="1670.0" y="9341.0" width="440" height="66" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="1890.0" y="9365.0" text-anchor="middle" class="msg"><tspan x="1890.0" dy="0">Check whether rollback is pre-approved and</tspan><tspan x="1890.0" dy="23">safe</tspan></text>
+<rect x="1645.0" y="9398.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="9421.0" text-anchor="middle" class="step">S105</text>
+<line x1="2103.0" y1="9497.0" x2="1677.0" y2="9497.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)" stroke-dasharray="10 8"/>
+<rect x="1670.0" y="9446.0" width="440" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="1890.0" y="9470.0" text-anchor="middle" class="msg"><tspan x="1890.0" dy="0">Rollback allow/block decision</tspan></text>
+<rect x="2105.0" y="9480.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="2134.0" y="9503.0" text-anchor="middle" class="step">S106</text>
+<rect x="110" y="9536" width="7160" height="46" rx="14" fill="#FFF1F2" stroke="#FB7185" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="135" y="9568" class="branch">Conditional path: S107 Rollback allowed</text>
+<line x1="1677.0" y1="9637.0" x2="6153.0" y2="9637.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="3425.0" y="9586.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3915.0" y="9610.0" text-anchor="middle" class="msg"><tspan x="3915.0" dy="0">Start rollback orchestration</tspan></text>
+<rect x="1645.0" y="9620.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="9643.0" text-anchor="middle" class="step">S108</text>
+<line x1="6177.0" y1="9719.0" x2="6603.0" y2="9719.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="6170.0" y="9668.0" width="440" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="6390.0" y="9692.0" text-anchor="middle" class="msg"><tspan x="6390.0" dy="0">Execute approved rollback runbook</tspan></text>
+<rect x="6145.0" y="9702.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="6174.0" y="9725.0" text-anchor="middle" class="step">S109</text>
+<line x1="6603.0" y1="9801.0" x2="6177.0" y2="9801.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)" stroke-dasharray="10 8"/>
+<rect x="6170.0" y="9750.0" width="440" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="6390.0" y="9774.0" text-anchor="middle" class="msg"><tspan x="6390.0" dy="0">Return rollback status and logs</tspan></text>
+<rect x="6605.0" y="9784.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="6634.0" y="9807.0" text-anchor="middle" class="step">S110</text>
+<rect x="110" y="9840" width="7160" height="46" rx="14" fill="#FFF1F2" stroke="#FB7185" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="135" y="9872" class="branch">Conditional path: S111 Rollback blocked or unsafe</text>
+<line x1="1677.0" y1="9941.0" x2="5703.0" y2="9941.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="3200.0" y="9890.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3690.0" y="9914.0" text-anchor="middle" class="msg"><tspan x="3690.0" dy="0">Escalate to SME/on-call with failure evidence, attempted action, logs, and recommended next steps</tspan></text>
+<rect x="1645.0" y="9924.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="9947.0" text-anchor="middle" class="step">S112</text>
+<line x1="1653.0" y1="10023.0" x2="777.0" y2="10023.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="891.0" y="9972.0" width="648" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="1215.0" y="9996.0" text-anchor="middle" class="msg"><tspan x="1215.0" dy="0">Keep/update Situation as active, failed remediation, or escalated</tspan></text>
+<rect x="1655.0" y="10006.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1684.0" y="10029.0" text-anchor="middle" class="step">S113</text>
+<line x1="1677.0" y1="10105.0" x2="3453.0" y2="10105.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="2075.0" y="10054.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="2565.0" y="10078.0" text-anchor="middle" class="msg"><tspan x="2565.0" dy="0">Save failure/rollback/escalation outcome and lessons learned</tspan></text>
+<rect x="1645.0" y="10088.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="10111.0" text-anchor="middle" class="step">S114</text>
+<line x1="1677.0" y1="10187.0" x2="7053.0" y2="10187.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="3875.0" y="10136.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="4365.0" y="10160.0" text-anchor="middle" class="msg"><tspan x="4365.0" dy="0">Record failed remediation or rollback metric</tspan></text>
+<rect x="1645.0" y="10170.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="10193.0" text-anchor="middle" class="step">S115</text>
+<rect x="70" y="10220" width="7240" height="66" rx="16" fill="#F1F1FF" stroke="#B8C4D6" stroke-width="2"/>
+<text x="115" y="10262" class="section">I. Final Persistence, Learning Loop, and KPI Reporting</text>
+<line x1="1677.0" y1="10335.0" x2="2553.0" y2="10335.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="1791.0" y="10261.0" width="648" height="66" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="2115.0" y="10285.0" text-anchor="middle" class="msg"><tspan x="2115.0" dy="0">Write final RCA, change correlation, decision, approval state, action state, validation</tspan><tspan x="2115.0" dy="23">state, and incident/Situation linkage</tspan></text>
+<rect x="1645.0" y="10318.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="10341.0" text-anchor="middle" class="step">S116</text>
+<line x1="1677.0" y1="10417.0" x2="3453.0" y2="10417.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="2075.0" y="10343.0" width="980" height="66" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="2565.0" y="10367.0" text-anchor="middle" class="msg"><tspan x="2565.0" dy="0">Save long-term agent memory: false positives, operator feedback, successful actions, failed actions,</tspan><tspan x="2565.0" dy="23">prompt/tool traces</tspan></text>
+<rect x="1645.0" y="10400.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="10423.0" text-anchor="middle" class="step">S117</text>
+<line x1="3453.0" y1="10499.0" x2="3027.0" y2="10499.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="3020.0" y="10402.0" width="440" height="89" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="3240.0" y="10426.0" text-anchor="middle" class="msg"><tspan x="3240.0" dy="0">Trigger knowledge refresh/re-index for</tspan><tspan x="3240.0" dy="23">approved RCA, runbook updates, remediation</tspan><tspan x="3240.0" dy="23">outcomes, and feedback</tspan></text>
+<rect x="3455.0" y="10482.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="3484.0" y="10505.0" text-anchor="middle" class="step">S118</text>
+<line x1="1677.0" y1="10581.0" x2="7053.0" y2="10581.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="3875.0" y="10530.0" width="980" height="43" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="4365.0" y="10554.0" text-anchor="middle" class="msg"><tspan x="4365.0" dy="0">Audit every prompt, retrieval, tool call, decision, approval, action, policy gate, and validation result</tspan></text>
+<rect x="1645.0" y="10564.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1674.0" y="10587.0" text-anchor="middle" class="step">S119</text>
+<line x1="7053.0" y1="10663.0" x2="5727.0" y2="10663.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="5904.0" y="10589.0" width="972" height="66" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="6390.0" y="10613.0" text-anchor="middle" class="msg"><tspan x="6390.0" dy="0">Publish KPI dashboard updates: alert reduction, auto-suppression, change correlation, mean triage time,</tspan><tspan x="6390.0" dy="23">MTTR, auto-remediation</tspan></text>
+<rect x="7055.0" y="10646.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="7084.0" y="10669.0" text-anchor="middle" class="step">S120</text>
+<line x1="1653.0" y1="10745.0" x2="1227.0" y2="10745.0" stroke="#243447" stroke-width="3" marker-end="url(#arrow)"/>
+<rect x="1220.0" y="10671.0" width="440" height="66" rx="12" fill="#FFFFFF" stroke="#D1D9E6" stroke-width="1.5"/>
+<text x="1440.0" y="10695.0" text-anchor="middle" class="msg"><tspan x="1440.0" dy="0">Emit completion event for downstream</tspan><tspan x="1440.0" dy="23">reporting, analytics, and replayable audit</tspan></text>
+<rect x="1655.0" y="10728.0" width="58" height="34" rx="10" fill="#1C5EAB"/>
+<text x="1684.0" y="10751.0" text-anchor="middle" class="step">S121</text>
+<text x="90" y="10853" class="subtitle">Use the S01-S121 step IDs to create implementation epics, stories, acceptance criteria, audit controls, and test scenarios.</text>
+</svg>

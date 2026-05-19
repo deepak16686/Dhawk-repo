@@ -1,0 +1,82 @@
+flowchart LR
+  %% Semantic Kernel AI Intelligence Layer Integration Diagram
+
+  subgraph EM["A. Inbound & Event Management"]
+    MW["Moogsoft Webhook/API<br/>situation created/updated"]
+    MR["Moogsoft Read<br/>situations, alerts, notes"]
+    MU["Moogsoft Update<br/>AI notes, status, clear/update"]
+    EQ["Optional Event Hub / Queue<br/>retry, DLQ, replay"]
+  end
+
+  subgraph AI["AI Intelligence Layer - Semantic Kernel Agent Host"]
+    SR["Situation Receiver<br/>schema validation, AgentRun ID, trace ID"]
+    GD["Guardrails<br/>prompt shielding, source trust, RBAC context"]
+    CL["Context Loader<br/>alert, incident, RCA, change, maintenance windows"]
+    NF["Noise Filter Agent<br/>duplicate, maintenance, transient, downstream"]
+    CA["Correlation Agent<br/>service/repo/deployment/change mapping"]
+    RA["Diagnostic / RAG Agent<br/>retrieve evidence, generate RCA hypotheses"]
+    RP["Remediation Planner<br/>map RCA to approved action, confidence score"]
+    PG["Policy & Tool Authorization Gate<br/>allowlist, environment, freeze window, risk"]
+    VF["Validation / Feedback Agent<br/>health check, alert cleared, outcome learning"]
+    TOOLS["Semantic Kernel Plugins / Tools<br/>Moogsoft, DB, RAG, repo/change, action, notification"]
+  end
+
+  subgraph CTX["B. Context, RAG, Change & Knowledge Access"]
+    DB["HawkEye / HawkAI DB<br/>read context, write AgentRun/evidence/decisions"]
+    SEARCH["Azure AI Search / RAG<br/>runbooks, RCA docs, similar incidents"]
+    REPO["GitLab / GitHub / Azure DevOps<br/>read repos, commits, pipelines, deployments"]
+    CMDB["Change Mgmt / CMDB / Service Catalog<br/>CR/CAB, ownership, topology, maintenance"]
+  end
+
+  subgraph ACT["C. Action, Resolution & Operator Integrations"]
+    AF["Azure Functions<br/>approved action invocation"]
+    DF["Durable Functions<br/>long-running remediation, rollback, status"]
+    LA["Logic Apps<br/>connector workflows, approvals, notifications"]
+    MFOO["MFOO Self-Healing<br/>pre-approved self-heal action"]
+    TEAMS["Microsoft Teams<br/>HITL approval"]
+    DASH["HawkEye Dashboard / SignalR<br/>real-time state and evidence"]
+  end
+
+  subgraph GOV["D. Security, Governance, Observability & Audit"]
+    ID["Entra ID / RBAC<br/>operator and service identity"]
+    KV["Key Vault<br/>secrets, API tokens"]
+    POL["Policy Store<br/>allowed tools, thresholds, action catalog"]
+    MON["Azure Monitor / App Insights<br/>traces, metrics, logs"]
+    AUD["Audit Store<br/>prompts, tool calls, approvals, outcomes"]
+  end
+
+  MW --> SR
+  EQ --> SR
+  SR --> GD --> CL --> NF
+  NF -->|noise score = 0| MU
+  NF -->|continue| CA --> RA --> RP --> PG --> VF
+  AI --> TOOLS
+
+  CL <--> DB
+  CA <--> REPO
+  CA <--> CMDB
+  RA <--> SEARCH
+  RP <--> DB
+  VF <--> DB
+
+  PG -->|advisory| DASH
+  PG -->|HITL| TEAMS
+  TEAMS --> PG
+  PG -->|approved/autonomous| AF
+  PG -->|approved/autonomous| DF
+  PG -->|workflow/connector| LA
+  PG -->|self-heal| MFOO
+  AF --> VF
+  DF --> VF
+  LA --> VF
+  MFOO --> VF
+  VF --> MU
+  VF --> DASH
+
+  ID --> GD
+  KV --> TOOLS
+  POL --> PG
+  AI --> MON
+  AI --> AUD
+  ACT --> MON
+  ACT --> AUD

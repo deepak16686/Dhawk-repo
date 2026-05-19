@@ -1,0 +1,191 @@
+%% Agentic AIOps Request Flow Sequence Diagram - Detailed Target Solution
+%% Scope: end-to-end request flow from Moogsoft situation intake through agentic triage, RAG, remediation, validation, persistence, and feedback.
+%% Telemetry generation remains existing/unchanged; the sequence begins when alerts arrive in Moogsoft and become Situations.
+
+sequenceDiagram
+    autonumber
+    participant TEL as Telemetry Sources<br/>Splunk / Dynatrace / Health / ASM / Azure Monitor
+    participant MG as Moogsoft<br/>Ingestion / Dedup / Situations / Graze
+    participant BUS as Ingress & Eventing<br/>APIM / Event Hub / Service Bus / DLQ
+    participant AF as Agent Workflow Runtime<br/>Microsoft Agent Framework + Foundry Agent Service
+    participant SEC as Guardrails & Policy<br/>Prompt Shielding / RBAC / Tool Auth
+    participant CTX as HawkEye / HawkAI DB<br/>Context Repository
+    participant RAG as Azure AI Search<br/>Hybrid + Vector + Semantic Ranking
+    participant MEM as Agent Memory & Storage<br/>MongoDB / ADLS / Feedback Store
+    participant NOISE as Noise Filter Agent<br/>Zero-Score Logic
+    participant CORR as Correlation Agent<br/>Change & Deployment Mapping
+    participant DIAG as Diagnostic Agent<br/>RAG-based RCA
+    participant REM as Remediation Agent<br/>Confidence + Action Plan
+    participant OPS as Operator Channels<br/>Teams / SignalR / HawkEye Dashboard
+    participant ACT as Action Orchestration<br/>Durable Functions / Functions / Logic Apps
+    participant MFOO as MFOO / Approved Runbooks<br/>Self-Healing Boundary
+    participant OBS as Audit / Monitor / KPIs<br/>App Insights / Log Analytics / Reporting
+
+    Note over TEL,MG: Existing observability and alert-generation stack remains unchanged. This target flow modernizes the AI, RAG, resolution, memory, and action-control layers.
+
+    rect rgb(235, 242, 255)
+    Note over TEL,OBS: A. Situation Intake and Workflow Start
+    TEL->>MG: S01 Send logs, metrics, synthetic failures, health-check alerts, ASM events, Azure Monitor/App Insights signals
+    MG->>MG: S02 Normalize, enrich, deduplicate, append related alerts, and create/update Situation
+    MG->>CTX: S03 Persist/sync situation payload: source, service, severity, environment, timestamps, related alerts, owner, current status
+    MG->>BUS: S04 Publish situation event through Graze/webhook/API integration
+    BUS->>BUS: S05 Validate event contract, assign tenantId, correlationId, traceId, idempotencyKey, retry policy, and DLQ route
+    BUS->>AF: S06 Trigger agent workflow instance with enriched situation payload
+    AF->>MEM: S07 Create workflow record: requestId, situationId, mode, state=NEW, correlationId, traceId
+    AF->>OBS: S08 Start distributed trace and audit envelope for the full request
+    end
+
+    rect rgb(242, 238, 255)
+    Note over AF,MEM: B. Security, Context Load, and Agent State Creation
+    AF->>SEC: S09 Authenticate managed identity and validate Entra ID/RBAC for tenant, app, environment, and action scope
+    SEC-->>AF: S10 Authorization result; deny stops workflow and writes audit record
+    AF->>SEC: S11 Run prompt validation/shielding against incoming alert text, tags, comments, and external documents
+    SEC-->>AF: S12 Return sanitized prompt/context payload and blocked-field list if any
+    AF->>CTX: S13 Load HawkEye/HawkAI context: alert history, incidents, RCA, change tickets, deployments, maintenance windows, CMDB/topology, prior actions
+    CTX-->>AF: S14 Return current situation context and historical operational context
+    AF->>RAG: S15 Initial retrieval for known situation signatures, noise patterns, runbooks, and RCA references
+    RAG-->>AF: S16 Return top-ranked grounding references and citations
+    AF->>MEM: S17 Save context snapshot, retrieval references, input hashes, and initial workflow state
+    AF->>NOISE: S18 Route to Noise Filter Agent
+    Note over AF,ACT: Operational mode controls behavior: Shadow = insights only; Assisted = recommendations + HITL; Autonomous = selected pre-approved scenarios only.
+    end
+
+    rect rgb(239, 249, 239)
+    Note over NOISE,MG: C. Noise Filter / Zero-Score Logic
+    NOISE->>CTX: S19 Check duplicate/appended alert, existing root situation, maintenance window, known transient pattern, downstream symptom
+    NOISE->>RAG: S20 Retrieve known false positives, auto-resolving patterns, and historical suppressions
+    RAG-->>NOISE: S21 Return matching suppressible patterns and evidence references
+    NOISE->>SEC: S22 Verify zero-score suppression policy and Graze clear/suppress tool authorization
+    SEC-->>NOISE: S23 Return policy/tool decision for suppression
+    NOISE-->>AF: S24 Return noise score, reason codes, evidence IDs, and suppression recommendation
+    AF->>MEM: S25 Persist noise-agent input/output, prompt hash, retrieved evidence, tool checks, and score
+
+    alt S26 Score = 0 / Non-actionable alert
+        AF->>ACT: S27 Request Graze suppress/clear with reason code, evidencePackId, idempotencyKey
+        ACT->>MG: S28 Invoke Moogsoft Graze API to clear/suppress/update alert or Situation
+        MG-->>ACT: S29 Return Graze result and updated Situation status
+        ACT->>CTX: S30 Save cleared/suppressed status and decision metadata in HawkEye/HawkAI DB
+        ACT->>OPS: S31 Stream dashboard/SignalR update and optional Moogsoft discussion/comment
+        ACT->>OBS: S32 Write audit event and metric: auto-suppressed / noise-reduced
+        AF->>MEM: S33 Mark workflow COMPLETED_NOISE_SUPPRESSED and archive final state
+    else S34 Score > 0 / Actionable signal remains
+        AF->>CORR: S35 Route to Correlation Agent with alert, service, environment, and lookback policy
+    end
+    end
+
+    rect rgb(255, 249, 235)
+    Note over CORR,DIAG: D. Change Correlation and RAG Diagnosis
+    CORR->>CTX: S36 Query recent changes: 24h lookback, CI/CD metadata, GitHub/GitLab/Azure DevOps, IaC changes, Azure activity logs, change tickets/docs
+    CTX-->>CORR: S37 Return candidate changes with time, service, owner, risk, approval window, and change identifiers
+    CORR->>RAG: S38 Retrieve change documents, commit/deploy context, and incidents triggered by similar changes
+    RAG-->>CORR: S39 Return ranked change-related evidence
+    CORR-->>AF: S40 Return mapping: alert -> commit/deployment/config change, probable trigger, correlation confidence, and evidence refs
+    AF->>MEM: S41 Save correlation result, candidate changes, confidence, and evidence
+    AF->>DIAG: S42 Route to Diagnostic Agent with situation + correlation evidence
+    DIAG->>RAG: S43 Run hybrid RAG query using symptom, service, severity, environment, correlated change, known RCA, and runbook terms
+    RAG-->>DIAG: S44 Return semantic-ranked similar incidents, RCA docs, runbooks, logs/metrics refs, proven remediation steps
+    DIAG->>CTX: S45 Fetch current incident state, previous escalations, app owner/SME mapping, dependency/topology context
+    CTX-->>DIAG: S46 Return operational context and ownership data
+    DIAG-->>AF: S47 Return RCA hypothesis, likely root cause, impact analysis, evidence pack, and confidence inputs
+    AF->>MEM: S48 Save evidence pack draft, RCA hypothesis, retrieved docs, and diagnostic trace
+    end
+
+    rect rgb(255, 240, 240)
+    Note over REM,SEC: E. Remediation Planning and Confidence Decision
+    AF->>REM: S49 Route RCA + evidence pack to Remediation Agent
+    REM->>CTX: S50 Retrieve approved action catalog, MFOO runbook mappings, known scripts, prerequisites, rollback instructions, prior outcomes
+    CTX-->>REM: S51 Return candidate actions and historical success/failure data
+    REM->>SEC: S52 Validate action intent against tool allowlist, RBAC, environment, business criticality, policy constraints
+    SEC-->>REM: S53 Return allowed/blocked actions and required approval mode
+    REM-->>AF: S54 Return remediation plan, prerequisites, blast-radius notes, rollback plan, expected outcome, and confidence score
+    AF->>MEM: S55 Save remediation plan, confidence band, decision basis, blocked action list, and evidencePackId
+    AF->>OBS: S56 Record triage latency, RCA latency, confidence band, and routing decision
+    end
+
+    rect rgb(245, 245, 245)
+    Note over AF,OPS: F. Conditional Execution Path: Advisory Only / HITL / Autonomous
+    alt S57 Confidence < 85% OR policy blocks remediation
+        AF->>OPS: S58 Publish advisory-only result: RCA, evidence pack, recommended manual steps, risk/impact, no execution
+        AF->>ACT: S59 Request Moogsoft comment/update with advisory state and evidence link
+        ACT->>MG: S60 Add Situation comment, recommendation, owner/SME routing, and evidencePackId; do not clear alert
+        AF->>MEM: S61 Mark state=ADVISORY_ONLY and wait for SME/manual resolution if needed
+        AF->>OBS: S62 Record advisory metric and unresolved/handed-off status
+    else S63 Confidence 85-96% / Human approval required
+        AF->>OPS: S64 Send Teams approval card + HawkEye dashboard deep link + evidence pack + impact + rollback plan
+        OPS->>AF: S65 Optional operator asks for explanation, more logs, or comparable incidents
+        AF->>RAG: S66 Retrieve extra explanation context if operator asks "why this action?"
+        RAG-->>AF: S67 Return explanation support and source references
+        AF->>OPS: S68 Stream explanation through SignalR/dashboard
+        OPS-->>AF: S69 Operator approves, rejects, modifies action, or approval times out
+        AF->>MEM: S70 Persist approver identity, timestamp, decision, comments, and modified parameters
+        alt S71 Rejected or timed out
+            AF->>ACT: S72 Update Moogsoft with rejection/timeout/advisory state
+            ACT->>MG: S73 Add comment and keep Situation open/escalated
+            AF->>OBS: S74 Record HITL rejection/timeout metric
+        else S75 Approved or modified
+            AF->>SEC: S76 Run final policy gate with approved/modified remediation payload
+        end
+    else S77 Confidence >= 97% and scenario is pre-approved
+        AF->>SEC: S78 Run autonomous gate: RBAC, action allowlist, maintenance/freeze window, business calendar, service criticality, blast radius, concurrency, idempotency
+    end
+    end
+
+    rect rgb(235, 248, 250)
+    Note over SEC,MFOO: G. Final Policy Gate and Remediation Execution
+    SEC->>CTX: S79 Validate maintenance window, freeze window, business calendar, topology/dependency impact, active incidents, and change restrictions
+    CTX-->>SEC: S80 Return policy context and risk/impact signals
+    SEC-->>AF: S81 Return final allow/block decision and policy evidence
+
+    alt S82 Final gate blocks execution
+        AF->>OPS: S83 Downgrade to HITL/advisory with exact policy-block reason
+        AF->>MEM: S84 Save blocked decision and policy evidence
+        AF->>OBS: S85 Record policy-blocked remediation metric
+    else S86 Final gate allows execution
+        AF->>ACT: S87 Start Durable Functions orchestration with runbookId, payload, evidencePackId, idempotencyKey, rollbackPlan
+        ACT->>OPS: S88 Stream status: remediation started / pending / running
+        ACT->>MG: S89 Add Moogsoft comment: remediation in progress with traceId and evidencePackId
+        ACT->>MFOO: S90 Invoke approved MFOO healing script/runbook only; application infrastructure access remains through MFOO boundary
+        MFOO-->>ACT: S91 Return execution result, run logs, status, error code if any, rollback token if applicable
+        ACT-->>AF: S92 Return execution outcome and run logs
+    end
+    end
+
+    rect rgb(238, 248, 238)
+    Note over DIAG,OBS: H. Post-Remediation Validation, Rollback, and Recovery Confirmation
+    AF->>DIAG: S93 Trigger validation workflow using expected recovery signals and success criteria
+    DIAG->>TEL: S94 Poll fresh logs/metrics/synthetic checks/health checks/Azure Monitor signals after cooldown
+    DIAG->>MG: S95 Check alert status, Situation state, related alerts, recurrence, and Moogsoft updates
+    DIAG->>CTX: S96 Compare baseline, dependency/topology state, incident state, and related service health
+    CTX-->>DIAG: S97 Return validation context
+    DIAG-->>AF: S98 Return validation result: success, partial recovery, failure, or recurrence
+
+    alt S99 Validation success
+        AF->>ACT: S100 Request final Moogsoft resolve/close/update and evidence link
+        ACT->>MG: S101 Update/resolve Situation through Graze API
+        AF->>OPS: S102 Stream recovered status and final evidence pack to dashboard/Teams
+        AF->>MEM: S103 Save success outcome, validation signals, runtime logs, and remediation duration
+    else S104 Validation failure or recurrence
+        AF->>SEC: S105 Check whether rollback is pre-approved and safe
+        SEC-->>AF: S106 Rollback allow/block decision
+        alt S107 Rollback allowed
+            AF->>ACT: S108 Start rollback orchestration
+            ACT->>MFOO: S109 Execute approved rollback runbook
+            MFOO-->>ACT: S110 Return rollback status and logs
+        else S111 Rollback blocked or unsafe
+            AF->>OPS: S112 Escalate to SME/on-call with failure evidence, attempted action, logs, and recommended next steps
+        end
+        AF->>MG: S113 Keep/update Situation as active, failed remediation, or escalated
+        AF->>MEM: S114 Save failure/rollback/escalation outcome and lessons learned
+        AF->>OBS: S115 Record failed remediation or rollback metric
+    end
+    end
+
+    rect rgb(241, 241, 255)
+    Note over AF,OBS: I. Final Persistence, Learning Loop, and KPI Reporting
+    AF->>CTX: S116 Write final RCA, change correlation, decision, approval state, action state, validation state, and incident/Situation linkage
+    AF->>MEM: S117 Save long-term agent memory: false positives, operator feedback, successful actions, failed actions, prompt/tool traces
+    MEM->>RAG: S118 Trigger knowledge refresh/re-index for approved RCA, runbook updates, remediation outcomes, and feedback
+    AF->>OBS: S119 Audit every prompt, retrieval, tool call, decision, approval, action, policy gate, and validation result
+    OBS->>OPS: S120 Publish KPI dashboard updates: alert reduction, auto-suppression, change correlation, mean triage time, MTTR, auto-remediation
+    AF->>BUS: S121 Emit completion event for downstream reporting, analytics, and replayable audit
+    end
